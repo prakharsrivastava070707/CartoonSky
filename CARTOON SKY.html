@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartoon Sky</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Outfit:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--champ:#efe1ce;--rose:#b9857c;--ink:#1c0b12}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:Outfit,system-ui,sans-serif;font-weight:300;color:var(--champ);background:radial-gradient(circle at 15% 10%,#b9857c55,transparent 40%),radial-gradient(circle at 90% 70%,#b9857c33,transparent 45%),var(--ink);background-attachment:fixed}
+h1,h2,h3,.logo{font-family:'Cormorant Garamond',Georgia,serif}
+button,input,a.btn{font:inherit;color:var(--champ);background:#efe1ce14;border:1px solid #efe1ce40;border-radius:999px;padding:9px 18px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 #efe1ce33;text-decoration:none}
+button,a.btn{cursor:pointer;text-align:center}
+button.on,button.main,a.btn{background:var(--rose);border-color:var(--champ);color:var(--ink);font-weight:500}
+:focus-visible{outline:3px solid var(--champ);outline-offset:3px}
+[hidden]{display:none!important}
+#gate{position:fixed;inset:0;z-index:5;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:24px;text-align:center;background:repeating-linear-gradient(95deg,#efe1ce0a 0 1px,transparent 1px 4px),linear-gradient(135deg,var(--ink) 20%,#6d463f 48%,var(--ink) 75%)}
+#gate h1{font-size:clamp(2.2rem,6vw,4rem)}
+#ids{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+#ids button{width:140px;height:170px;border-radius:24px;border:2px solid var(--champ);color:var(--ink);font-weight:500;background:linear-gradient(135deg,var(--champ),var(--rose) 35%,var(--champ) 52%,var(--rose) 70%,#8d5f58);box-shadow:0 16px 40px #0009}
+#ids b{display:block;font:700 4rem 'Cormorant Garamond',serif}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 4vw}
+.logo{font-size:1.9rem;line-height:1;color:var(--rose)}
+.find{display:flex;gap:8px;flex:1;max-width:620px;min-width:260px}
+#search{flex:1;min-width:0;font-size:1.1rem;padding:13px 22px}
+.icons{display:flex;gap:8px}
+nav,.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:0 4vw}
+main{padding:22px 4vw 50px}
+.hero{min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:14px;padding:30px;border-radius:30px;border:1px solid #efe1ce40;background:radial-gradient(circle at 80% 35%,var(--champ),var(--rose) 12%,transparent 45%),linear-gradient(120deg,#efe1ce12,#b9857c33)}
+.hero h2{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1}
+.hero div{display:flex;flex-wrap:wrap;gap:10px}
+h3{font-size:1.8rem;margin:30px 0 12px}
+.row{display:flex;gap:16px;overflow-x:auto;padding-bottom:12px}
+.tile{flex:0 0 220px;height:130px;border-radius:20px;font:700 1.5rem 'Cormorant Garamond',serif;color:var(--champ);position:relative;overflow:hidden;background:linear-gradient(140deg,#efe1ce26,#b9857c40 50%,#1c0b12)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+dialog{margin:auto;width:min(560px,94vw);padding:28px;border-radius:26px;color:var(--champ);border:1px solid #efe1ce55;background:#1c0b12e0;backdrop-filter:blur(24px)}
+dialog::backdrop{background:#1c0b1299}
+dialog p,#box>div{margin:12px 0}
+#box>div{display:flex;flex-wrap:wrap;gap:8px}
+dialog h2{font-size:2.2rem}
+body.still *{transition:none!important;scroll-behavior:auto}
+/* Champagne, rose gold and near black, all visible */
+body{background:radial-gradient(circle at 8% 8%,#efe1cecc,transparent 30%),radial-gradient(circle at 92% 30%,#b9857ccc,transparent 38%),radial-gradient(circle at 25% 85%,#b9857c99,transparent 40%),radial-gradient(circle at 85% 95%,#efe1ce77,transparent 30%),var(--ink);background-attachment:fixed}
+header{margin:14px 3vw;border-radius:30px;background:#1c0b12b3;border:1px solid #efe1ce55;backdrop-filter:blur(20px)}
+.logo{font-size:2.3rem;font-weight:700;font-style:italic;line-height:.9;letter-spacing:.03em;background:linear-gradient(120deg,var(--champ),var(--rose) 55%,var(--champ));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:8px}
+.find{position:relative}
+#search{padding-right:58px}
+#go{position:absolute;right:60px;top:50%;transform:translateY(-50%);background:none;border:0;box-shadow:none;padding:6px}
+#menu{width:fit-content;max-width:94vw;margin:auto;padding:10px;border-radius:999px;background:#1c0b12cc}
+#menu button{color:#fff;border-color:#ffffff55;font-weight:500}
+#menu button.on{background:#fff;color:var(--ink);border-color:#fff}
+h3{display:inline-block;background:#1c0b12cc;color:var(--champ);padding:4px 18px;border-radius:999px}
+.row{padding:16px 14px;gap:22px}
+.tile{background:linear-gradient(140deg,var(--champ),var(--rose) 40%,var(--ink) 85%);border:1px solid #efe1ce66;color:#fff;text-shadow:0 2px 8px #1c0b12;transition:transform .25s,box-shadow .25s}
+.tile::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(110deg,transparent 35%,#ffffffaa 50%,transparent 65%);transform:translateX(-120%);transition:transform .6s}
+.tile:hover,.tile:focus-visible,.tile.picked{transform:scale(1.12);z-index:2;border:2px solid #fff;box-shadow:0 0 28px #efe1cecc}
+.tile:hover::after,.tile:focus-visible::after,.tile.picked::after{transform:translateX(120%)}
+@media(max-width:600px){#menu{border-radius:24px}}
+</style>
+</head>
+<body>
+<div id="gate"><h1>Who’s embarking today?</h1><div id="ids"></div></div>
+<header>
+  <div class="logo">Cartoon<br>Sky</div>
+  <div class="find"><input id="search" type="search" placeholder="What would you like to search?" aria-label="Search"><button id="go" aria-label="Search">🔍</button><button id="mic" aria-label="Voice search">🎤</button></div>
+  <div class="icons"><button id="account" aria-label="Account">👤</button><button id="settings" aria-label="Settings">⚙️</button><button id="who" aria-label="Switch profile">🙂</button></div>
+</header>
+<nav id="menu"></nav>
+<main id="page"></main>
+<dialog id="dlg"><div id="box"></div><button id="close">Close</button></dialog>
+<script>
+// Paste the video ID from an OFFICIAL channel's trailer, e.g. "Naruto": "abc123"
+const trailers = {};
+// Exact show pages. Open the show on its OTT app's website, copy the address and paste it here.
+// Example: "Doraemon": ["JioHotstar", "PASTE_FULL_ADDRESS_HERE"]
+const links = {
+  "One Piece": ["Netflix", ""],
+  "Hunter x Hunter": ["Netflix", ""],
+  "Death Note": ["Netflix", ""],
+  "My Hero Academia": ["Netflix", ""],
+  // Paste each Pokémon page address between the empty quotes
+  "Pokémon": [["MX Player", ""], ["Prime Video", ""], ["JioHotstar", ""]],
+  "Doraemon": ["JioHotstar", "https://bit.ly/3uUJ6Yf"],
+  "Shin-chan": ["JioHotstar", "https://bit.ly/3r2pfFj"],
+  "Naruto": ["Netflix", "https://www.netflix.com/in/title/70205012"],
+  "Demon Slayer": ["Netflix", "https://www.netflix.com/in/title/81091393"],
+  "Jujutsu Kaisen": ["Netflix", "https://www.netflix.com/title/81278456"]
+};
+// Approximate counts for the main TV series (films and spin-offs not counted)
+const episodes = {
+  "Doraemon":"2005 series, ongoing · 800+ episodes",
+  "Shin-chan":"Ongoing · 1,000+ episodes",
+  "Pokémon":"Ongoing, many seasons · 1,200+ episodes",
+  "Ninja Hattori":"Count varies by version",
+  "Beyblade":"Original trilogy · 3 seasons · about 154 episodes",
+  "Detective Conan":"Ongoing · 1,100+ episodes",
+  "Dragon Ball Z":"9 seasons · 291 episodes",
+  "Naruto":"Original series · 220 episodes (Shippuden is separate)",
+  "One Piece":"Ongoing · 1,100+ episodes",
+  "My Hero Academia":"8 seasons · about 170 episodes",
+  "Haikyu!!":"4 seasons · 85 episodes",
+  "Spy x Family":"3 seasons · 50 episodes",
+  "Slam Dunk":"101 episodes",
+  "Yu-Gi-Oh!":"Duel Monsters · 5 seasons · 224 episodes",
+  "Demon Slayer":"5 seasons · 63 episodes",
+  "Jujutsu Kaisen":"3 seasons · 59 episodes",
+  "Attack on Titan":"4 seasons · about 90 episodes",
+  "Death Note":"1 season · 37 episodes",
+  "Fullmetal Alchemist: Brotherhood":"1 series · 64 episodes",
+  "Hunter x Hunter":"2011 series · 148 episodes",
+  "Bleach":"366 episodes, plus Thousand-Year Blood War",
+  "Chainsaw Man":"1 season · 12 episodes"
+};
+const info = {
+  "Doraemon":"A robot cat from the future helps a boy named Nobita with amazing gadgets.",
+  "Shin-chan":"A mischievous five-year-old turns everyday family life into comedy.",
+  "Pokémon":"Trainers travel, make friends and battle alongside creatures called Pokémon.",
+  "Ninja Hattori":"A young ninja befriends a boy and helps him through daily troubles.",
+  "Beyblade":"Young players compete in battles with high-speed spinning tops.",
+  "Detective Conan":"A teenage detective, shrunk into a child, keeps solving crimes.",
+  "Dragon Ball Z":"Goku and his friends defend Earth against powerful enemies.",
+  "Naruto":"A lonely young ninja works to earn respect and lead his village.",
+  "One Piece":"Luffy and his crew sail the seas in search of a legendary treasure.",
+  "My Hero Academia":"A boy born without powers trains to become a hero.",
+  "Haikyu!!":"A short but determined player chases volleyball glory with his team.",
+  "Spy x Family":"A spy, an assassin and a mind-reading child pose as a family.",
+  "Slam Dunk":"A hot-headed student discovers a love for basketball.",
+  "Yu-Gi-Oh!":"A boy duels with cards while sharing his body with an ancient spirit.",
+  "Demon Slayer":"A boy fights demons while seeking to make his sister human again.",
+  "Jujutsu Kaisen":"A student joins sorcerers after swallowing a cursed object.",
+  "Attack on Titan":"Humanity struggles to survive against giant Titans.",
+  "Death Note":"A student finds a deadly notebook, and a brilliant detective hunts him.",
+  "Fullmetal Alchemist: Brotherhood":"Two brothers search for a way to restore their bodies.",
+  "Hunter x Hunter":"A boy takes a dangerous exam to find his missing father.",
+  "Bleach":"A teenager gains the powers of a Soul Reaper and protects the living.",
+  "Chainsaw Man":"A poor young man merges with a devil and becomes a devil hunter."
+};
+const groups = [
+  ["Family and children", ["Doraemon","Shin-chan","Pokémon","Ninja Hattori","Beyblade","Detective Conan"]],
+  ["Older children and teens", ["Dragon Ball Z","Naruto","One Piece","My Hero Academia","Haikyu!!","Spy x Family","Slam Dunk","Yu-Gi-Oh!"]],
+  ["Teens and adults", ["Demon Slayer","Jujutsu Kaisen","Attack on Titan","Death Note","Fullmetal Alchemist: Brotherhood","Hunter x Hunter","Bleach","Chainsaw Man"]]
+];
+const $ = id => document.getElementById(id);
+const movies = ["Spirited Away","My Neighbor Totoro","Your Name","Suzume","A Silent Voice"];
+Object.assign(info, {
+  "Spirited Away":"A girl works in a spirit bathhouse to save her parents.",
+  "My Neighbor Totoro":"Two sisters meet gentle forest spirits near their new home.",
+  "Your Name":"Two teenagers mysteriously begin swapping bodies.",
+  "Suzume":"A girl travels across Japan closing doors that unleash disasters.",
+  "A Silent Voice":"A young man tries to make amends to a deaf girl he once bullied."
+});
+const shows = groups.flatMap(g => g[1]);
+const cats = {
+  "Family": groups[0][1],
+  "Action and Thriller": ["Jujutsu Kaisen","Demon Slayer","Attack on Titan","Death Note","Chainsaw Man","Bleach"],
+  "Adventure": ["One Piece","Hunter x Hunter","Fullmetal Alchemist: Brotherhood","Naruto","Dragon Ball Z","Pokémon"],
+  "Sports": ["Haikyu!!","Slam Dunk","Beyblade"]
+};
+const latest = ["Chainsaw Man","Spy x Family","Jujutsu Kaisen","Demon Slayer","My Hero Academia"];
+const picks = ["Death Note","Fullmetal Alchemist: Brotherhood","Spirited Away","Doraemon","Haikyu!!","Your Name"];
+const tabs = ["Home","Shows","Movies","Categories","My Stuff","Top Picks"];
+let user = 0, tab = "Home", cat = "Family";
+const read = (k, d) => { try { return JSON.parse(localStorage.getItem("cs3-" + k)) || d; } catch { return d; } };
+const write = (k, v) => { try { localStorage.setItem("cs3-" + k, JSON.stringify(v)); } catch {} };
+let names = read("names", ["Person A","Person B","Person C","Person D"]);
+const list = k => read(user + k, []);
+const esc = t => t.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const slug = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+function gate() {
+  $("ids").innerHTML = names.map((n, i) => `<button data-user="${i}"><b>${"ABCD"[i]}</b>${esc(n)}</button>`).join("");
+  $("gate").hidden = false;
+}
+const tile = t => `<button class="tile" data-open="${t}">${t}<img src="covers/${slug(t)}.jpg" alt="${t}" onerror="this.remove()"></button>`;
+const row = (name, items) => `<h3>${name}</h3><div class="row">${items.map(tile).join("") || "<p>Nothing here yet.</p>"}</div>`;
+
+function render() {
+  $("menu").innerHTML = tabs.map(t => `<button data-tab="${t}" class="${t === tab ? "on" : ""}">${t}</button>`).join("");
+  const q = $("search").value.trim().toLowerCase();
+  let html;
+  if (q) html = row("Results", [...shows, ...movies].filter(t => slug(t).includes(slug(q))));
+  else if (tab === "Home") html = `<section class="hero"><h2>Jujutsu<br>Kaisen</h2><div><button class="main" data-where="Jujutsu Kaisen">▶ Play</button><button data-list="watch" data-title="Jujutsu Kaisen">${list("watch").includes("Jujutsu Kaisen") ? "✓ In watchlist" : "+ Add to watchlist"}</button></div></section>` + row("Latest Arrivals →", latest) + row("Action and Thriller →", cats["Action and Thriller"]) + row("Family →", cats.Family);
+  else if (tab === "Shows") html = groups.map(g => row(g[0], g[1])).join("");
+  else if (tab === "Movies") html = row("Movies", movies);
+  else if (tab === "Categories") html = `<div class="chips">${Object.keys(cats).map(c => `<button data-cat="${c}" class="${c === cat ? "on" : ""}">${c}</button>`).join("")}</div>` + row(cat, cats[cat]);
+  else if (tab === "My Stuff") html = row("Watchlist", list("watch")) + row("Favourites", list("fav")) + row("Liked", list("like"));
+  else html = row("Top Picks", picks);
+  $("page").innerHTML = html;
+}
+
+function box(html) { $("box").innerHTML = html; if (!$("dlg").open) $("dlg").showModal(); }
+function detail(t) {
+  const b = (k, on, off) => { const has = list(k).includes(t); return `<button data-list="${k}" data-title="${t}" class="${has ? "on" : ""}">${has ? on : off}</button>`; };
+  box(`<h2>${t}</h2><p>${info[t]}</p><p>${episodes[t] || "Film"}</p><div><button class="main" data-where="${t}">Where to watch</button><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(t + " official trailer")}">Trailer</a>${b("watch","✓ In watchlist","+ Watchlist")}${b("fav","♥ Favourite","♡ Favourite")}${b("like","👍 Liked","👍 Like")}${b("hide","👎 Not for me","👎 I don't like this")}</div>${list("hide").includes(t) ? "<p>We won't recommend this to you.</p>" : ""}`);
+}
+function where(t) {
+  const e = links[t] || [], all = Array.isArray(e[0]) ? e : e.length ? [e] : [];
+  const a = (url, text) => `<a class="btn" target="_blank" rel="noopener" href="${url}">${text}</a>`;
+  box(`<h2>Where to watch ${t}</h2><div>${all.map(([n, u]) => u ? a(u, "Open " + n) : `<span>${n}</span>`).join("")}${a("https://www.justwatch.com/in/search?q=" + encodeURIComponent(t), "Check on JustWatch")}</div>`);
+}
+
+document.addEventListener("click", ev => {
+  const el = ev.target.closest("button");
+  if (!el) return;
+  const d = el.dataset;
+  if (d.user) { user = d.user; tab = "Home"; $("search").value = ""; $("gate").hidden = true; render(); }
+  else if (d.tab) { tab = d.tab; $("search").value = ""; render(); }
+  else if (d.cat) { cat = d.cat; render(); }
+  else if (d.open) { document.querySelectorAll(".picked").forEach(x => x.classList.remove("picked")); el.classList.add("picked"); detail(d.open); }
+  else if (d.where) where(d.where);
+  else if (d.list) {
+    const t = d.title, cur = list(d.list);
+    write(user + d.list, cur.includes(t) ? cur.filter(x => x !== t) : [...cur, t]);
+    const other = { like:"hide", hide:"like" }[d.list];
+    if (other && !cur.includes(t)) write(user + other, list(other).filter(x => x !== t));
+    render();
+    if ($("dlg").open) detail(t);
+  }
+});
+$("close").onclick = () => $("dlg").close();
+$("who").onclick = gate;
+$("search").oninput = render;
+$("go").onclick = render;
+$("account").onclick = () => box("<h2>Account</h2><p>Sign-in is coming soon. Your lists are saved on this device.</p>");
+$("settings").onclick = () => {
+  box(`<h2>Settings</h2><p>Your profile name</p><div><input id="newName" maxlength="14" aria-label="Profile name"><button class="main" id="save">Save</button></div><div><button id="motion">Toggle animations</button><button id="clear">Clear my lists</button></div>`);
+  $("newName").value = names[user];
+  $("save").onclick = () => { names[user] = $("newName").value.trim() || names[user]; write("names", names); $("dlg").close(); };
+  $("motion").onclick = () => document.body.classList.toggle("still");
+  $("clear").onclick = () => { ["watch","fav","like","hide"].forEach(k => write(user + k, [])); render(); $("dlg").close(); };
+};
+const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+$("mic").onclick = () => {
+  if (!Speech) return box("<p>Voice search isn’t supported in this browser. Try Chrome.</p>");
+  const r = new Speech();
+  r.lang = "en-IN";
+  r.onresult = e => { $("search").value = e.results[0][0].transcript.replace(/\.$/, ""); render(); };
+  r.onerror = () => box("<p>I couldn’t hear you. Check microphone permission and try again.</p>");
+  r.start();
+};
+render();
+gate();
+</script>
+</body>
+</html>
